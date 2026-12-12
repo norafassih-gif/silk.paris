@@ -1,0 +1,16 @@
+/* Pop-up menu du Réveillon (31 décembre 2026) */
+.nye{position:fixed;inset:0;z-index:99000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,9,8,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s ease}
+.nye.show{display:flex}
+.nye.in{opacity:1}
+.nye-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,520px);max-height:94vh;background:#121212;border:1px solid #c9a96e;padding:12px 12px 16px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.nye.in .nye-box{transform:none}
+.nye-img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 120px);object-fit:contain}
+.nye-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.nye-btn{font:400 .72rem 'Lato',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border:1px solid #c9a96e;color:#c9a96e;background:transparent;transition:background .3s,color .3s;border-radius:0}
+.nye-btn:hover,.nye-btn:focus-visible{background:#c9a96e;color:#121212}
+.nye-btn.fill{background:#c9a96e;color:#121212}
+.nye-btn.fill:hover,.nye-btn.fill:focus-visible{background:#e0c48a;border-color:#e0c48a}
+.nye-x{position:absolute;top:-14px;inset-inline-end:-14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#c9a96e;color:#121212;border:0;font:400 1.5rem/1 'Lato',sans-serif;cursor:pointer;border-radius:0}
+.nye-x:hover,.nye-x:focus-visible{background:#e0c48a}
+@media (max-width:480px){.nye-x{top:-12px;inset-inline-end:-6px}.nye-btn{padding:12px 14px;font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){.nye,.nye-box{transition:none}}
