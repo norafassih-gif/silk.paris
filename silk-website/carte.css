@@ -148,28 +148,23 @@ footer .small a{color:#a99d84;text-decoration:none}
 }
 
 /* ---------- photos des plats ---------- */
-.shots{display:grid;gap:clamp(14px,2.4vw,30px);margin:0 auto clamp(44px,6vw,76px);max-width:1080px;align-items:start}
-.shots.n1{grid-template-columns:minmax(0,440px);justify-content:center}
-.shots.n1:has(.w){grid-template-columns:minmax(0,640px)}
-.shots.n2{grid-template-columns:repeat(2,1fr);max-width:760px}
-.shots.n4{grid-template-columns:repeat(4,1fr)}
-.shots.n5{grid-template-columns:repeat(6,1fr)}
-.shots.n5 figure{grid-column:span 2}
-.shots.n5 figure:nth-child(4){grid-column:2/span 2;margin-top:0}
-.shots.n5 figure:nth-child(5){grid-column:4/span 2;margin-top:clamp(20px,4.2vw,60px)}
-.shots figure{margin:0;position:relative;overflow:hidden;background:var(--night);aspect-ratio:1/1;border-radius:0;box-shadow:0 26px 48px -22px rgba(20,18,17,.6),0 4px 10px rgba(20,18,17,.14);transition:box-shadow .6s ease,opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.shots figure.p{aspect-ratio:4/5}
+.shots{--g:clamp(12px,2vw,26px);--c:1;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);margin:0 auto clamp(44px,6vw,76px);max-width:1080px}
+.shots.n1{max-width:420px}
+.shots.n1:has(.w){max-width:640px}
+.shots.n2{--c:2;max-width:760px}
+.shots.n3,.shots.n5{--c:3}
+.shots.n4{--c:4}
+.shots figure{flex:0 0 calc((100% - (var(--c) - 1) * var(--g)) / var(--c));margin:0;position:relative;overflow:hidden;background:var(--night);aspect-ratio:4/5;border-radius:0;box-shadow:0 18px 36px -20px rgba(20,18,17,.55);transition:box-shadow .6s ease,opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .shots figure.w{aspect-ratio:4/3}
-.shots figure:nth-child(even){margin-top:clamp(20px,4.2vw,60px)}
-.shots figure::after{content:"";position:absolute;inset:11px;border:1px solid rgba(216,177,96,.6);pointer-events:none;transition:inset .6s cubic-bezier(.2,.7,.2,1),border-color .6s}
-.shots figure:hover{box-shadow:0 36px 60px -22px rgba(20,18,17,.7),0 6px 14px rgba(20,18,17,.18)}
+.shots figure::after{content:"";position:absolute;inset:10px;border:1px solid rgba(216,177,96,.55);pointer-events:none;transition:inset .6s cubic-bezier(.2,.7,.2,1),border-color .6s}
+.shots figure:hover{box-shadow:0 26px 48px -22px rgba(20,18,17,.7)}
 .shots figure:hover::after{inset:6px;border-color:rgba(216,177,96,.95)}
-.shots img{width:100%;height:112%;object-fit:cover;display:block;transform:translate3d(0,var(--py,0px),0) scale(1.02);transition:transform 1.2s cubic-bezier(.2,.6,.2,1);will-change:transform}
-.shots figure:hover img{transform:translate3d(0,var(--py,0px),0) scale(1.07)}
-.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 18px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#f6f1e6;
-  background:linear-gradient(transparent,rgba(20,18,17,.74))}
-.sec.dark .shots figure{box-shadow:0 26px 52px -20px rgba(0,0,0,.85),0 0 0 1px rgba(216,177,96,.12)}
-@media (max-width:720px){.shots.n4{grid-template-columns:repeat(2,1fr)}.shots.n5{grid-template-columns:repeat(2,1fr)}.shots.n5 figure,.shots.n5 figure:nth-child(n){grid-column:auto;margin-top:0}.shots.n5 figure:nth-child(even){margin-top:clamp(20px,4.2vw,60px)}.shots.n5 figure:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px);margin-top:0}.shots.n1:has(.w){grid-template-columns:minmax(0,100%)}}
+.shots img{width:100%;height:108%;object-fit:cover;display:block;transform:translate3d(0,var(--py,0px),0) scale(1.01);transition:transform 1.2s cubic-bezier(.2,.6,.2,1);will-change:transform}
+.shots figure:hover img{transform:translate3d(0,var(--py,0px),0) scale(1.05)}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 18px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.02rem;color:#f6f1e6;
+  background:linear-gradient(transparent,rgba(20,18,17,.7))}
+.sec.dark .shots figure{box-shadow:0 22px 46px -20px rgba(0,0,0,.85),0 0 0 1px rgba(216,177,96,.12)}
+@media (max-width:720px){.shots.n3,.shots.n4,.shots.n5{--c:2}.shots.n1:has(.w){max-width:100%}.shots figcaption{font-size:.95rem;padding:28px 8px 14px}}
 @media (prefers-reduced-motion:reduce){.shots img{transform:none!important;height:100%}.shots figure{transition:none}}
 
 /* ---------- sélecteur de langue ---------- */

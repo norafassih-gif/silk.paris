@@ -58,7 +58,7 @@
         var fg = pimgs[i].parentNode, r = fg.getBoundingClientRect();
         if (r.bottom < -80 || r.top > vh + 80) continue;
         var p = (vh - r.top) / (vh + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
-        pimgs[i].style.setProperty('--py', (-p * r.height * 0.1).toFixed(1) + 'px');
+        pimgs[i].style.setProperty('--py', (-p * r.height * 0.075).toFixed(1) + 'px');
       }
       pt = false;
     };
