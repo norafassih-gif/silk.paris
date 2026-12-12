@@ -11,7 +11,9 @@
   setTimeout(revealHero, 7000);
 
   /* apparition au scroll */
-  var rev = doc.querySelectorAll('.sec .reveal, .res .reveal, .sec-head, .item');
+  var rev = doc.querySelectorAll('.sec .reveal, .res .reveal, .sec-head, .item, .shots figure');
+  var figs = doc.querySelectorAll('.shots figure');
+  for (var fi = 0; fi < figs.length; fi++) figs[fi].style.transitionDelay = ((fi % 4) * 110) + 'ms,' + ((fi % 4) * 110) + 'ms,' + ((fi % 4) * 110) + 'ms';
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -44,4 +46,25 @@
     requestAnimationFrame(function () { mark(); tk = false; });
   }, { passive: true });
   mark();
+
+  /* parallaxe douce des photos de plats */
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pimgs = doc.querySelectorAll('.shots figure img');
+  if (!still && pimgs.length) {
+    var pt = false;
+    var par = function () {
+      var vh = window.innerHeight || 800;
+      for (var i = 0; i < pimgs.length; i++) {
+        var fg = pimgs[i].parentNode, r = fg.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        var p = (vh - r.top) / (vh + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
+        pimgs[i].style.setProperty('--py', (-p * r.height * 0.1).toFixed(1) + 'px');
+      }
+      pt = false;
+    };
+    var qp = function () { if (!pt) { pt = true; requestAnimationFrame(par); } };
+    window.addEventListener('scroll', qp, { passive: true });
+    window.addEventListener('resize', qp);
+    par();
+  }
 })();
